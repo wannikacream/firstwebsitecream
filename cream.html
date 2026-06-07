@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรียนคอมพิวเตอร์กับ Cream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { transition: background-color 0.3s, color 0.3s; }
+        .dark { background-color: #1a202c; color: #f7fafc; }
+        .light { background-color: #ffffff; color: #2d3748; }
+        .font-small { font-size: 1rem; }
+        .font-large { font-size: 1.25rem; }
+    </style>
+</head>
+<body class="light font-small" id="main-body">
+
+    <!-- Header -->
+    <nav class="p-6 flex justify-between items-center shadow-lg">
+        <h1 class="text-2xl font-bold text-blue-600">Computer Academy</h1>
+        <div class="flex gap-4">
+            <button onclick="toggleTheme()" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-full">โหมดสี</button>
+            <button onclick="changeFontSize(1)" class="px-3 py-1 bg-blue-500 text-white rounded">A+</button>
+            <button onclick="changeFontSize(-1)" class="px-3 py-1 bg-blue-500 text-white rounded">A-</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto p-10">
+        <section class="flex flex-col md:flex-row items-center gap-10">
+            <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-blue-500 shadow-xl">
+                <!-- ใช้ภาพที่ผู้ใช้อัปโหลดมา -->
+                <img src="QD2lRSuY_400x400.jpg" alt="ภาพผู้สอน" class="w-full h-full object-cover">
+            </div>
+            <div>
+                <h2 class="text-4xl font-bold mb-4">ยินดีต้อนรับสู่โลกของคอมพิวเตอร์</h2>
+                <p class="mb-6">เรียนรู้ทักษะดิจิทัล เขียนโปรแกรม และเทคโนโลยีใหม่ๆ ไปกับเราในบรรยากาศที่สนุกสนาน</p>
+                <button class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700">เริ่มเรียนรู้</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center p-10 mt-10 border-t">
+        <p>เว็บไซต์นี้จัดทำโดย: <span class="font-bold text-blue-500">Cream</span></p>
+    </footer>
+
+    <script>
+        // ฟังก์ชันสลับโหมดสี
+        function toggleTheme() {
+            const body = document.getElementById('main-body');
+            body.classList.toggle('dark');
+            body.classList.toggle('light');
+        }
+
+        // ฟังก์ชันปรับขนาดตัวอักษร
+        let currentSize = 1;
+        function changeFontSize(direction) {
+            currentSize += (direction * 0.1);
+            document.getElementById('main-body').style.fontSize = currentSize + 'rem';
+        }
+    </script>
+</body>
+</html>
